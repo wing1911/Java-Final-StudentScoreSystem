@@ -1,178 +1,291 @@
-\# 学生成绩管理系统（Java Swing 版）
+# Student Grade Management System
 
+### Author Information
 
+- **Name**: [왕스하오]
+- **Student ID**: [23217592]
+- **Course**: Final Project of Java Programming
+- **Instructor**: [서동만]
 
-\## 一、项目简介
+## 1. Project Overview
 
-本项目是基于 Java Swing 图形界面开发的学生成绩管理系统，采用 MVC 分层架构设计，实现学生信息的增删改查、成绩自动计算平均分、数据本地持久化存储等核心功能。系统界面简洁直观，操作便捷，适用于小型班级的成绩管理场景。
+This project is a Java Swing-based desktop application for managing student grade information. The system provides a graphical user interface for adding, deleting, updating, querying, and calculating student grades. It adopts a layered design approach and uses local file storage to persist data, making it lightweight and easy to run.
 
+The project covers core Java concepts such as object-oriented programming, Swing GUI development, collection frameworks, file I/O, exception handling, and MVC-like architecture. It is suitable for small-scale class grade management and can be used as a complete course project for Java application development.
 
+---
 
-\## 二、选题理由
+## 2. Project Requirements
 
-1\.  \*\*实用性强\*\*：成绩管理是高校教学中的高频需求，相较于 Excel 手动记录，系统化管理可有效降低统计错误，提升信息查询与维护效率。
+The system should implement the following core functions:
 
-2\.  \*\*知识点覆盖全面\*\*：项目涵盖 Java 面向对象编程、Swing GUI 开发、集合框架、文件 IO 流、异常处理、MVC 设计模式等核心知识点，能够综合检验 Java 课程的学习成果。
+- Add student information, including student ID, name, and multiple course scores.
+- Delete student records from the system.
+- Update existing student information.
+- Query students by student ID or other conditions.
+- Calculate average scores automatically.
+- Display student data in a table.
+- Save data to a local file and load it when the program starts.
+- Provide a user-friendly graphical interface with input validation.
 
-3\.  \*\*可扩展性好\*\*：基于分层架构开发，后续可便捷扩展成绩排序、多条件筛选、数据导出 Excel 等功能。
+The project should be developed using Java Swing, and the code structure should be clear, maintainable, and reusable.
 
+---
 
+## 3. Grading Criteria
 
-\## 三、相关研究
+The project will be evaluated based on the following criteria:
 
-目前主流的成绩管理系统多采用 B/S 架构（Web 网页版），依赖服务器与数据库部署，对于小规模班级而言过于笨重。本项目采用 C/S 桌面端架构，基于 Java 语言开发，具备以下优势：
+### 3.1 Completeness of Functions
+- Whether all required functions are implemented.
+- Whether the system runs stably without major bugs.
+- Whether data can be added, deleted, modified, queried, and calculated correctly.
 
-\- 无需部署服务器，本地即可运行，轻量化使用
+### 3.2 Code Quality
+- Whether the code is well structured and modular.
+- Whether Java object-oriented features are used properly.
+- Whether naming conventions and comments are clear.
+- Whether exception handling and input validation are implemented.
 
-\- 采用本地文件序列化持久化数据，无需安装数据库，环境依赖少
+### 3.3 UI Design and User Experience
+- Whether the interface is clear and easy to operate.
+- Whether the layout is reasonable.
+- Whether the system provides feedback for user operations.
 
-\- Java 跨平台特性支持在 Windows、macOS、Linux 多系统运行
+### 3.4 Data Persistence
+- Whether data is saved correctly.
+- Whether data is restored after restarting the program.
+- Whether file operations are handled safely.
 
-\- 图形化界面降低学习成本，非技术人员也可快速上手
+### 3.5 Report and Documentation
+- Whether the README document is complete.
+- Whether the project description, design, implementation, and testing process are clearly explained.
+- Whether screenshots or demonstration results are provided.
 
+---
 
+## 4. Related Work and Technology Selection
 
-\## 四、程序设计
+There are many ways to implement a student grade management system. Common approaches include database-based systems, web-based systems, and desktop applications.
 
-\### 4.1 架构设计
+### 4.1 Comparison of Implementation Approaches
 
-系统采用 MVC 分层思想，将数据模型、界面视图、控制逻辑解耦，提升代码可维护性：
+| Approach | Advantages | Disadvantages |
+|---|---|---|
+| Database System | Strong data management, suitable for large-scale data | High dependency, requires database setup |
+| Web System | Cross-platform, easy to access | Requires server and network environment |
+| Desktop System with Local Files | Lightweight, simple deployment, no database required | Suitable for small-scale usage |
 
-\- \*\*Model 层\*\*：封装数据实体与业务逻辑，负责数据存储与计算
+### 4.2 Selected Approach
 
-\- \*\*View 层\*\*：负责图形界面渲染与用户交互
+This project uses a **Java Swing desktop application with local file storage**.
 
-\- \*\*控制逻辑\*\*：以内部类形式内嵌于 View 层，处理按钮事件与数据联动
+The reasons for this choice are as follows:
 
+- Java Swing is suitable for building desktop GUI applications quickly.
+- Local file storage reduces environmental dependencies.
+- The system can run directly on a local computer.
+- The architecture is clear and suitable for a course project.
+- It is easier to demonstrate all core Java knowledge points.
 
+---
 
-\### 4.2 UML 类图
+## 5. Program Design
 
-!\[UML 类图](docs/class-diagram.png)
+### 5.1 Architecture Design
 
+The system is divided into the following layers:
 
+- **Model Layer**: responsible for data entities and business logic.
+- **View Layer**: responsible for the graphical user interface and user interaction.
+- **Controller Layer**: responsible for handling user events and coordinating data flow.
 
-\### 4.3 核心类说明
+Although the controller part may be implemented as event listeners inside the view layer, the system still follows a clear separation of concerns.
 
-1\.  \*\*Student 类（实体类）\*\*
+### 5.2 Core Classes
 
-&#x20;   封装学生基本信息与成绩属性，包含学号、姓名、数学、英语、Java 三科成绩，提供 getter/setter 方法与平均分计算方法，实现 Serializable 接口支持序列化存储。
+#### 5.2.1 Student Class
+The `Student` class is a data entity that stores student information such as student ID, name, course scores, and average score. It provides getter and setter methods and methods for calculating grades.
 
+#### 5.2.2 StudentManager Class
+The `StudentManager` class is responsible for managing student data. It provides methods for adding, deleting, updating, querying, and saving students. It also handles file read and write operations.
 
+#### 5.2.3 UI Class
+The UI class is responsible for creating the main interface, including input fields, buttons, tables, and labels. It receives user input, displays data, and triggers corresponding business operations.
 
-2\.  \*\*StudentManager 类（业务管理类）\*\*
+### 5.3 Functional Modules
 
-&#x20;   系统核心业务逻辑层，内置学生集合管理所有学生数据，提供增、删、改、查全套接口，同时实现文件持久化方法，程序启动自动加载数据、退出自动保存。
+The system consists of the following functional modules:
 
+- **Student Information Input Module**: allows users to enter student ID, name, and scores.
+- **Data Display Module**: shows all students in a table.
+- **Add Module**: adds new student records.
+- **Delete Module**: removes selected student records.
+- **Update Module**: modifies existing student information.
+- **Query Module**: searches for students by student ID.
+- **Calculation Module**: calculates average scores automatically.
+- **File Persistence Module**: saves and loads data.
 
+### 5.4 UML Class Diagram
 
-3\.  \*\*StudentScoreUI 类（界面类）\*\*
+![UML Class Diagram](docs/class-diagram.png)
 
-&#x20;   基于 Swing 组件构建图形界面，包含输入区域、数据表格、功能按钮三大部分，实现界面初始化、表格刷新、输入校验、事件监听等功能。
+---
 
+## 6. Implementation Process
 
+### 6.1 Development Environment
 
-\## 五、实施过程
+- Language: Java
+- GUI Framework: Java Swing
+- Development Tool: Eclipse
+- JDK Version: Java SE 25
+- Version Control: Git and GitHub
 
-\### 5.1 开发环境
+### 6.2 Development Steps
 
-\- 开发工具：Eclipse 2024
+1. Requirement analysis and function definition.
+2. Design the system architecture and class structure.
+3. Create the project and package structure in Eclipse.
+4. Implement the `Student` class.
+5. Implement the `StudentManager` class.
+6. Design and implement the Swing GUI.
+7. Add event listeners for buttons.
+8. Implement input validation.
+9. Implement file save and load functions.
+10. Test all functions and fix bugs.
 
-\- JDK 版本：Java SE 25
+### 6.3 Key Technologies
 
-\- 绘图工具：DrawIO
+- Java Object-Oriented Programming
+- Swing GUI Components (`JFrame`, `JTable`, `JButton`, `JTextField`, etc.)
+- `ArrayList` for data management
+- `ObjectOutputStream` and `ObjectInputStream` for file persistence
+- `DefaultTableModel` for table data update
+- Exception handling and input validation
 
-\- 版本控制：Git + GitHub
+---
 
+## 7. Running Results
 
+After completing the system, the following functions can be realized:
 
-\### 5.2 开发步骤
+- The main interface displays student information in a table.
+- Users can add new students by entering student ID, name, and scores.
+- Users can delete selected students.
+- Users can update existing student information.
+- Users can query students by student ID.
+- The system calculates the average score automatically.
+- Data is saved to a local file.
+- Data is loaded automatically when the program restarts.
 
-1\.  \*\*需求分析与架构设计\*\*：明确功能边界，确定 MVC 分层方案，绘制 UML 类图
+### 7.1 Screenshots
 
-2\.  \*\*搭建项目结构\*\*：创建 model、view 分包，规划类与方法的职责边界
+Screenshots of the running system should be placed in the `assets/screenshots/` folder and referenced in this section.
 
-3\.  \*\*编写数据层\*\*：实现 Student 实体类与 StudentManager 业务逻辑类，完成增删改查与文件持久化
+Example:
 
-4\.  \*\*开发界面层\*\*：基于 Swing 构建主界面，布局输入框、表格、按钮组件
+![Main Interface](assets/screenshots/main-interface.png)
+![Add Student](assets/screenshots/add-student.png)
+![Query Student](assets/screenshots/query-student.png)
 
-5\.  \*\*绑定事件逻辑\*\*：为按钮添加监听器，联动界面与业务逻辑，实现交互功能
+---
 
-6\.  \*\*测试与优化\*\*：全功能联调，修复边界问题，补充输入校验与异常处理
+## 8. Analysis and Discussion
 
+### 8.1 Project Advantages
 
+- The system has a clear structure and complete functions.
+- It covers many core Java knowledge points.
+- The graphical interface makes operation intuitive.
+- Local file storage is simple and convenient.
+- The code has good readability and maintainability.
 
-\### 5.3 关键技术点
+### 8.2 Limitations
 
-\- 使用 `ArrayList<Student>` 集合实现学生数据的动态管理
+- The current system uses local file storage, which may have performance issues when the amount of data increases.
+- There is no user login or permission management.
+- The interface style is relatively basic.
+- Advanced functions such as score statistics, sorting, and data export are not implemented.
 
-\- 通过对象序列化流 `ObjectOutputStream` / `ObjectInputStream` 实现数据本地持久化
+### 8.3 Future Improvements
 
-\- 使用 `DefaultTableModel` 驱动 JTable 表格数据，实现界面与数据的同步刷新
+- Add a database to replace local file storage.
+- Add user authentication and permission management.
+- Improve the UI style.
+- Add score statistics and chart analysis.
+- Support data export to Excel or CSV files.
 
-\- 加入输入格式校验，拦截非法成绩输入，提升系统健壮性
+---
 
+## 9. Submission Requirements
 
+The final submission should include the following items:
 
-\## 六、运行结果
+- Complete Java source code.
+- README document written in English.
+- UML class diagram.
+- Running screenshots.
+- Configuration files and necessary project files.
 
-系统可正常运行并实现全部核心功能：
+The project must be uploaded to GitHub. The GitHub repository should be created as a **public repository** unless otherwise specified.
 
-1\.  \*\*新增学生\*\*：填写学号、姓名、三科成绩，点击添加后数据同步显示到表格中
+---
 
-2\.  \*\*删除学生\*\*：选中表格行后点击删除，对应学生信息从列表中移除
+## 10. Important Notes
 
-3\.  \*\*修改学生\*\*：选中行后信息自动回填到输入框，修改后点击更新完成数据修改
+Please read the following requirements carefully before submission:
 
-4\.  \*\*查询学生\*\*：输入学号点击查询，可快速定位对应学生信息
+- All project files must be placed in the correct directory structure.
+- The README document must be written in English.
+- The UML class diagram and screenshots must be included in the repository.
+- The GitHub repository must be valid and accessible.
+- Do not include unnecessary system files or local build files in the repository.
+- The submitted project must be your own work.
 
-5\.  \*\*数据持久化\*\*：关闭程序后数据自动保存到本地文件，重新启动自动加载历史数据
+---
 
-6\.  \*\*平均分计算\*\*：自动计算每名学生的三科平均分，同步展示在表格中
+## 11. Project Structure
 
+Java-Final-StudentScoreSystem/
+├── src/
+│   ├── model/
+│   │   ├── Student.java
+│   │   └── StudentManager.java
+│   └── view/
+│       └── StudentScoreUI.java
+├── Main.java
+├── docs/
+│   └── class-diagram.png
+├── assets/
+│   └── screenshots/
+├── .gitignore
+├── LICENSE
+└── README.md
+---
 
+## 12. How to Run
 
-> 运行截图后续可放入 `assets/screenshots/` 目录，在此处通过 Markdown 图片语法引用展示。
+1. Import the project into Eclipse.
+2. Make sure the JDK version is configured correctly.
+3. Run `Main.java` as a Java Application.
+4. The main interface of the system will appear.
+5. You can then add, delete, update, query, and calculate student grades.
 
+---
 
+## 13. References
 
-\## 七、分析讨论
+[1] Liang, Y. D. *Introduction to Java Programming and Data Structures *[M]. 12th ed. Pearson Education, 2022.
+[2] Eckel, B. *Thinking in Java*[M]. 4th ed. Prentice Hall, 2006.
+[3] Topley, K. *Java Swing*[M]. 2nd ed. O'Reilly Media, 2002.
+[4] Oracle Corporation. Java Platform, Standard Edition 25 Official Documentation[EB/OL]. [https://docs.oracle.com/en/java/javase/25/](https://docs.oracle.com/en/java/javase/25/), 2026.
+[5] Oracle Corporation. Creating a GUI With Swing (The Java™ Tutorials)[EB/OL]. [https://docs.oracle.com/javase/tutorial/uiswing/](https://docs.oracle.com/javase/tutorial/uiswing/), 2026.
+[6] Oracle Corporation. Java Object Serialization Specification[EB/OL]. [https://docs.oracle.com/en/java/javase/25/docs/specs/serialization/](https://docs.oracle.com/en/java/javase/25/docs/specs/serialization/), 2026.
+[7] Oracle Corporation. Java Collections Framework Guide[EB/OL]. [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-intro.html](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-intro.html), 2026.
+[8] Fowler, M. *Patterns of Enterprise Application Architecture*[M]. Addison-Wesley, 2002.
+---
 
-\### 7.1 项目亮点
+## 14. License
 
-\- 分层架构清晰，代码职责单一，可读性与可维护性强
-
-\- 数据持久化方案轻量化，无需数据库依赖，开箱即用
-
-\- 具备完善的输入校验，避免非法数据导致程序崩溃
-
-
-
-\### 7.2 不足与改进方向
-
-1\.  当前采用本地单文件存储，数据量较大时读写性能会下降，后续可改为数据库存储
-
-2\.  暂不支持多用户权限管理，目前为单用户本地使用
-
-3\.  缺少成绩排序、分数段统计、数据导出等进阶功能，可在后续版本迭代补充
-
-4\.  界面样式较为基础，可通过 LookAndFeel 优化视觉效果
-
-
-
-\## 八、参考文献
-
-\[1] 耿祥义, 张跃平. Java 2 实用教程\[M]. 清华大学出版社, 2021.
-
-\[2] 埃克尔. Java 编程思想\[M]. 机械工业出版社, 2007.
-
-\[3] Oracle 官方文档. Java Swing Tutorial\[EB/OL]. https://docs.oracle.com/javase/tutorial/uiswing/, 2026.
-
-\[4] 李刚. 疯狂 Java 讲义\[M]. 电子工业出版社, 2022.
-
-
-
-\## 九、源代码说明
-
-\### 目录结构
-
+This project is for academic course purposes.
