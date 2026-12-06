@@ -228,8 +228,6 @@ The final submission should include the following items:
 - Running screenshots.
 - Configuration files and necessary project files.
 
-The project must be uploaded to GitHub. The GitHub repository should be created as a **public repository** unless otherwise specified.
-
 ---
 
 ## 10. Important Notes
