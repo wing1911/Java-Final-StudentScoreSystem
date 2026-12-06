@@ -68,8 +68,6 @@ The system is divided into the following layers:
 - **View Layer**: responsible for the graphical user interface and user interaction.
 - **Controller Layer**: responsible for handling user events and coordinating data flow.
 
-Although the controller part may be implemented as event listeners inside the view layer, the system still follows a clear separation of concerns.
-
 ### 4.2 Core Classes
 
 #### 4.2.1 Student Class
