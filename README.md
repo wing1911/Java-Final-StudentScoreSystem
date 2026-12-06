@@ -186,8 +186,8 @@ Screenshots of the running system should be placed in the `assets/screenshots/` 
 Example:
 
 ![Main Interface](assets/screenshots/main-interface.png)
-![Add Student](assets/screenshots/add-student.png)
-![Query Student](assets/screenshots/query-student.png)
+![Add Student](assets/screenshots/New-success-notification-screen.png)
+![Query Student](assets/screenshots/Search-Edit-Function-Interface.png)
 
 ---
 
