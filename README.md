@@ -196,20 +196,7 @@ The final submission should include the following items:
 
 ---
 
-## 9. Important Notes
-
-Please read the following requirements carefully before submission:
-
-- All project files must be placed in the correct directory structure.
-- The README document must be written in English.
-- The UML class diagram and screenshots must be included in the repository.
-- The GitHub repository must be valid and accessible.
-- Do not include unnecessary system files or local build files in the repository.
-- The submitted project must be your own work.
-
----
-
-## 10. Project Structure
+## 9. Project Structure
 
 Java-Final-StudentScoreSystem/
 ├── src/
@@ -228,7 +215,7 @@ Java-Final-StudentScoreSystem/
 └── README.md
 ---
 
-## 11. How to Run
+## 10. How to Run
 
 1. Import the project into Eclipse.
 2. Make sure the JDK version is configured correctly.
@@ -238,7 +225,7 @@ Java-Final-StudentScoreSystem/
 
 ---
 
-## 12. References
+## 11. References
 
 [1] Liang, Y. D. *Introduction to Java Programming and Data Structures *[M]. 12th ed. Pearson Education, 2022.
 [2] Eckel, B. *Thinking in Java*[M]. 4th ed. Prentice Hall, 2006.
