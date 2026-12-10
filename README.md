@@ -182,21 +182,10 @@ Example:
 - Add score statistics and chart analysis.
 - Support data export to Excel or CSV files.
 
----
-
-## 8. Submission Requirements
-
-The final submission should include the following items:
-
-- Complete Java source code.
-- README document written in English.
-- UML class diagram.
-- Running screenshots.
-- Configuration files and necessary project files.
 
 ---
 
-## 9. Project Structure
+## 8. Project Structure
 
 Java-Final-StudentScoreSystem/
 ├── src/
@@ -215,7 +204,7 @@ Java-Final-StudentScoreSystem/
 └── README.md
 ---
 
-## 10. How to Run
+## 9. How to Run
 
 1. Import the project into Eclipse.
 2. Make sure the JDK version is configured correctly.
@@ -225,7 +214,7 @@ Java-Final-StudentScoreSystem/
 
 ---
 
-## 11. References
+## 10. References
 
 [1] Liang, Y. D. *Introduction to Java Programming and Data Structures *[M]. 12th ed. Pearson Education, 2022.
 [2] Eckel, B. *Thinking in Java*[M]. 4th ed. Prentice Hall, 2006.
@@ -237,6 +226,6 @@ Java-Final-StudentScoreSystem/
 [8] Fowler, M. *Patterns of Enterprise Application Architecture*[M]. Addison-Wesley, 2002.
 ---
 
-## 13. License
+## 11. License
 
 This project is for academic course purposes.
